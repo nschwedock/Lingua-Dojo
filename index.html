@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-furigana="always">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingua Dojo</title>
+<meta name="claude:search" content="Lingua Dojo is a language-learning app that teaches Japanese from zero: hiragana, katakana, vocabulary, kanji and grammar in short lessons, with spaced-repetition reviews. You study with multiple-choice, typing, listening and sentence-building exercises, and track streaks and progress. It looks like calm practice paper with indigo ink and red completion stamps. Similar to a flashcard or SRS study app.">
+<meta name="description" content="Learn Japanese in short lessons with spaced-repetition reviews.">
+<meta name="theme-color" content="#F2F4EF">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="shell" id="shell">
+  <aside class="rail">
+    <a class="brand" href="#today" aria-label="Lingua Dojo, go to Today">
+      <span class="brand-seal" lang="ja" aria-hidden="true">道</span>
+      <span class="brand-name">Lingua Dojo</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <p class="rail-foot" lang="ja" title="Japanese">日本語</p>
+  </aside>
+  <main class="main" id="main" tabindex="-1">
+    <div id="view"></div>
+    <noscript><p class="page">Lingua Dojo needs JavaScript to run.</p></noscript>
+  </main>
+</div>
+<section class="study" id="study" hidden aria-label="Study session"></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core/util.js"></script>
+<script src="js/core/kana.js"></script>
+<script src="js/core/srs.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/audio.js"></script>
+<script src="js/core/course.js"></script>
+<script src="js/core/session.js"></script>
+<script src="js/lang/ja/kana.js"></script>
+<script src="js/lang/ja/conjugate.js"></script>
+<script src="js/lang/ja/course.js"></script>
+<script src="js/lang/ja/kanji.js"></script>
+<script src="js/lang/ja/index.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/cards.js"></script>
+<script src="js/ui/study.js"></script>
+<script src="js/ui/views.js"></script>
+<script src="js/platform.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>
