@@ -13,12 +13,12 @@ const byType = (t) => pack.items.filter((i) => i.type === t);
 const PUNCT = /[。、？！]/g;
 
 test('the course has the expected shape', () => {
-  assert.deepEqual(pack.units.map((u) => u.id), ['hiragana', 'katakana', 'basics', 'kanji', 'daily', 'describing', 'doing']);
+  assert.deepEqual(pack.units.map((u) => u.id), ['hiragana', 'katakana', 'basics', 'kanji', 'daily', 'describing', 'doing', 'town']);
   assert.equal(byType('kana').length, 208);
-  assert.ok(byType('vocab').length >= 200, 'vocab: ' + byType('vocab').length);
+  assert.ok(byType('vocab').length >= 270, 'vocab: ' + byType('vocab').length);
   assert.ok(byType('kanji').length >= 95, 'kanji: ' + byType('kanji').length);
-  assert.ok(byType('grammar').length >= 30, 'grammar: ' + byType('grammar').length);
-  assert.ok(byType('phrase').length >= 25, 'phrases: ' + byType('phrase').length);
+  assert.ok(byType('grammar').length >= 38, 'grammar: ' + byType('grammar').length);
+  assert.ok(byType('phrase').length >= 32, 'phrases: ' + byType('phrase').length);
 });
 
 test('every item belongs to exactly one lesson, and lessons are a sensible size', () => {
@@ -112,7 +112,7 @@ test('words that appear in several places always carry the same reading', () => 
       const prev = readings.get(m[1]);
       /* a kanji string may have more than one valid reading; list the known ones */
       const ok = { '何': ['なに', 'なん'], '一': ['いち', 'ひと'], '二': ['に', 'ふた'], '三': ['さん', 'みっ'], '四': ['よん', 'よっ'], '五': ['ご', 'いつ'],
-        '分': ['ふん', 'わ'], '行': ['い'], '来': ['く', 'き'], '日': ['にち'], '月': ['げつ', 'つき'], '火': ['か', 'ひ'], '水': ['みず', 'すい'], '木': ['もく', 'き'],
+        '分': ['ふん', 'わ'], '行': ['い'], '来': ['く', 'き', 'こ'], '日': ['にち'], '月': ['げつ', 'つき'], '火': ['か', 'ひ'], '水': ['みず', 'すい'], '木': ['もく', 'き'],
         '金': ['きん', 'かね'], '土': ['ど', 'つち'], '時': ['じ'], '後': ['うし', 'あと'], '出': ['で', 'だ'], '入': ['はい', 'い'], '白': ['しろ'], '少': ['すこ', 'すく'], '近': ['ちか'],
         '七': ['なな'], '八': ['はち', 'やっ'], '九': ['きゅう', 'ここの'], '十': ['じゅう', 'とお'], '六': ['ろく', 'むっ'], '子': ['こ'], '話': ['はな', 'はなし'], '人': ['ひと', 'にん'], '半': ['はん'], '父': ['ちち', 'とう'], '母': ['はは', 'かあ'] }[m[1]];
       if (ok) { assert.ok(ok.includes(m[2]), `${m[1]} read ${m[2]} in ${where}`); continue; }

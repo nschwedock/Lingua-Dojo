@@ -188,6 +188,7 @@
       if (kind === 'listen' && (!opts.audio || opts.listening === false)) return false;
       if ((kind === 'type' || kind === 'read') && opts.typing === false) return false;
       if (item.type === 'kana' && item.ambig && (kind === 'en-jp' || kind === 'listen')) return false;
+      if (item.noListen && kind === 'listen') return false;
       if (item.type === 'vocab' && kind === 'read') return U.hasKanji(item.jp);
       if (item.type === 'kanji' && kind === 'read') return item.words.length > 0;
       if (item.type === 'phrase' && kind === 'build') return buildable(item.tokens);

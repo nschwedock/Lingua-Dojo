@@ -7,7 +7,7 @@
   var units = JA.course.units.slice();
   /* Kanji sits after the two kana units so it can be studied alongside the rest. */
   units.splice(2, 0, JA.kanji.unit);
-  var order = ['hiragana', 'katakana', 'basics', 'kanji', 'daily', 'describing', 'doing'];
+  var order = ['hiragana', 'katakana', 'basics', 'kanji', 'daily', 'describing', 'doing', 'town'];
   units.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
 
   JA.pack = LD.course.register({

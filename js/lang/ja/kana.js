@@ -109,6 +109,8 @@
           kind: row[3]
         };
         if (AMBIGUOUS[h]) item.ambig = true;
+        /* は and へ double as particles read “wa” and “e”; a speech engine may say either */
+        if (h === 'は' || h === 'へ') item.noListen = true;
         var word = (script === 'katakana' ? KATA_WORDS : HIRA_WORDS)[jp];
         if (word) item.word = { jp: word[0], en: word[1] };
         if (NOTES[jp]) item.note = NOTES[jp];

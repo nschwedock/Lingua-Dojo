@@ -205,13 +205,12 @@
           { jp: '{学生|がくせい} です *か 。', en: 'Are you a student?', x: ['は', 'を', 'に'] },
           { jp: '{田中|たなか}さん は {先生|せんせい} です か 。', en: 'Is Tanaka-san a teacher?' }
         ]),
-      V('さん', 'Mr., Ms. (added to a name)', 'sfx'),
+      V('さん', 'Mr., Ms. (added to a name)', 'sfx', { note: 'Shows respect to other people, so never add it to your own name.' }),
       V('{日本|にほん}', 'Japan', 'n'),
       V('{日本人|にほんじん}', 'Japanese person', 'n'),
       G('janai', 'じゃ ありません', 'A is not B',
         [
-          'The negative of です is じゃ ありません. In formal writing and speech it is では ありません (here too は is read “wa”).',
-          'Never use さん for yourself: it shows respect to other people.'
+          'The negative of です is じゃ ありません. In formal writing and speech it is では ありません (here too は is read “wa”).'
         ],
         [
           { jp: '{私|わたし} は {先生|せんせい} じゃ ありません 。', en: 'I am not a teacher.' },
@@ -841,6 +840,144 @@
           { jp: '{肉|にく} は {食|た}べます が 、 {魚|さかな} は {食|た}べません 。', en: 'I eat meat, but I do not eat fish.' }
         ]),
       V('どうして', 'why', 'adv')
+    ])
+  ]);
+
+  /* ======================================================================
+     Out and about
+     ====================================================================== */
+  unit('town', 'Out and about', 'Shopping, colours, clothes, health, hobbies and plans: enough to get through a day in Japan.', [
+    lesson('o1', 'Shopping', 'Prices, paying, and asking for the total', [
+      V('{買|か}い{物|もの}', 'shopping', 'n'),
+      V('{値段|ねだん}', 'price', 'n'),
+      V('{財布|さいふ}', 'wallet', 'n'),
+      V('{袋|ふくろ}', 'bag, sack', 'n'),
+      V('カード', 'card', 'n'),
+      V('{全部|ぜんぶ}', 'all, everything', 'n'),
+      V('{払|はら}う', 'to pay', 'v1'),
+      P('zenbude', '{全部|ぜんぶ} で いくら です か 。', 'How much is it altogether?'),
+      P('kaadode', 'カード で {払|はら}って も いい です か 。', 'May I pay by card?')
+    ]),
+    lesson('o2', 'Colours', 'Red, blue, and “the red one”', [
+      V('{色|いろ}', 'colour', 'n'),
+      V('{赤|あか}い', 'red', 'adj-i'),
+      V('{青|あお}い', 'blue', 'adj-i'),
+      V('{白|しろ}い', 'white', 'adj-i'),
+      V('{黒|くろ}い', 'black', 'adj-i'),
+      V('{黄色|きいろ}い', 'yellow', 'adj-i'),
+      V('{緑|みどり}', 'green', 'n', { note: 'A noun, not an い-adjective, so it joins with の: {緑|みどり}の{車|くるま}, “a green car”.' }),
+      G('no-one', 'の for “one”', 'the red one',
+        [
+          'After an adjective, の stands in for a noun that is already understood, like “one” in English: {赤|あか}いの is “the red one”.',
+          'After a person it means “theirs”: {私|わたし}の is “mine”.'
+        ],
+        [
+          { jp: '{赤|あか}い の を ください 。', en: 'The red one, please.' },
+          { jp: '{大|おお}きい の が ほしい です 。', en: 'I want a big one.' },
+          { jp: 'この {車|くるま} は {私|わたし} の です 。', en: 'This car is mine.' }
+        ])
+    ]),
+    lesson('o3', 'Clothes', 'Wearing things, and comparing them', [
+      V('{服|ふく}', 'clothes', 'n'),
+      V('{靴|くつ}', 'shoes', 'n'),
+      V('{帽子|ぼうし}', 'hat, cap', 'n'),
+      V('シャツ', 'shirt', 'n'),
+      V('{傘|かさ}', 'umbrella', 'n'),
+      V('{着|き}る', 'to wear, to put on (clothes)', 'v2'),
+      V('はく', 'to put on (shoes, trousers)', 'v1', { note: 'Japanese uses different verbs for the upper and lower body: シャツを{着|き}ます, {靴|くつ}をはきます.' }),
+      V('{脱|ぬ}ぐ', 'to take off (clothes, shoes)', 'v1'),
+      G('yori', 'A は B より', 'A is more … than B',
+        [
+          'より means “than”. It follows the thing you are comparing against, and the adjective does not change: there is no “-er” form.',
+          'The order is: A は, B より, adjective.'
+        ],
+        [
+          { jp: 'この {靴|くつ} は その {靴|くつ} *より {高|たか}い です 。', en: 'These shoes are more expensive than those.', x: ['を', 'に', 'へ'] },
+          { jp: '{東京|とうきょう} は ここ より {暑|あつ}い です 。', en: 'Tokyo is hotter than here.' },
+          { jp: '{電車|でんしゃ} は バス より {便利|べんり} です 。', en: 'The train is more convenient than the bus.' }
+        ])
+    ]),
+    lesson('o4', 'Body and health', 'Saying what hurts, and “please don’t”', [
+      V('{体|からだ}', 'body', 'n'),
+      V('{頭|あたま}', 'head', 'n'),
+      V('お{腹|なか}', 'stomach, belly', 'n'),
+      V('{歯|は}', 'tooth', 'n'),
+      V('{痛|いた}い', 'painful, sore', 'adj-i'),
+      P('atama', '{頭|あたま} が {痛|いた}い です 。', 'I have a headache.', 'Literally “my head is painful”. Swap in any body part: お{腹|なか}が{痛|いた}いです.'),
+      V('{薬|くすり}', 'medicine', 'n', { note: 'Medicine is “drunk” in Japanese: {薬|くすり}を{飲|の}みます.' }),
+      V('{病気|びょうき}', 'illness', 'n'),
+      V('{医者|いしゃ}', 'doctor', 'n'),
+      G('naide', 'ないで ください', 'please do not',
+        [
+          'To ask someone not to do something, use the plain negative (ない form) plus で ください.',
+          'る-verbs swap る for ない: {食|た}べる → {食|た}べない. う-verbs change the final u sound to a and add ない: {飲|の}む → {飲|の}まない, {撮|と}る → {撮|と}らない. A final う becomes わ: {買|か}う → {買|か}わない.',
+          'The irregular ones are する → しない and {来|く}る → {来|こ}ない.'
+        ],
+        [
+          { jp: 'ここ で {写真|しゃしん} を {撮|と}らないで ください 。', en: 'Please do not take photos here.' },
+          { jp: 'この {薬|くすり} を {飲|の}まないで ください 。', en: 'Please do not take this medicine.' },
+          { jp: '{窓|まど} を {開|あ}けないで ください 。', en: 'Please do not open the window.' }
+        ])
+    ]),
+    lesson('o5', 'Free time', 'Hobbies, and turning verbs into nouns', [
+      V('{趣味|しゅみ}', 'hobby', 'n'),
+      V('{歌|うた}', 'song', 'n'),
+      V('{歌|うた}う', 'to sing', 'v1'),
+      V('{泳|およ}ぐ', 'to swim', 'v1'),
+      V('{走|はし}る', 'to run', 'v1', { note: 'Looks like a る-verb but is an う-verb: {走|はし}ります, {走|はし}って.' }),
+      V('{料理|りょうり}', 'cooking, cuisine', 'n'),
+      V('{散歩|さんぽ}', 'a walk, a stroll', 'n'),
+      V('ゲーム', 'game', 'n'),
+      G('koto', 'Verb + こと', 'doing … (as a thing)',
+        [
+          'The dictionary form of a verb plus こと turns the action into a noun, like “-ing” in English: {読|よ}む is “to read”, {読|よ}むこと is “reading”.',
+          'This lets a verb go where a noun is needed: as a hobby, or as the thing you like.'
+        ],
+        [
+          { jp: '{私|わたし} の {趣味|しゅみ} は {本|ほん} を {読|よ}む こと です 。', en: 'My hobby is reading books.' },
+          { jp: '{歌|うた}う こと が {好|す}き です 。', en: 'I like singing.' },
+          { jp: '{泳|およ}ぐ こと は {楽|たの}しい です 。', en: 'Swimming is fun.' }
+        ])
+    ]),
+    lesson('o6', 'At home', 'Rooms, furniture, and “after doing”', [
+      V('{部屋|へや}', 'room', 'n'),
+      V('{台所|だいどころ}', 'kitchen', 'n'),
+      V('{窓|まど}', 'window', 'n'),
+      V('ドア', 'door', 'n'),
+      V('{椅子|いす}', 'chair', 'n'),
+      V('ベッド', 'bed', 'n'),
+      V('{手|て}', 'hand', 'n'),
+      V('{洗|あら}う', 'to wash', 'v1'),
+      V('{掃除|そうじ}する', 'to clean (a room)', 'v3'),
+      G('te-kara', 'て から', 'after doing A, B',
+        [
+          'The て-form plus から means “after doing”. It makes the order of two actions explicit.',
+          'Do not confuse it with から after a full sentence, which gives a reason.'
+        ],
+        [
+          { jp: '{手|て} を {洗|あら}って から 、 ご{飯|はん} を {食|た}べます 。', en: 'I eat after washing my hands.' },
+          { jp: '{部屋|へや} を {掃除|そうじ}して から 、 {休|やす}みます 。', en: 'After cleaning my room, I rest.' }
+        ])
+    ]),
+    lesson('o7', 'Making plans', 'This week, next year, and what you intend to do', [
+      V('{今週|こんしゅう}', 'this week', 'n'),
+      V('{来週|らいしゅう}', 'next week', 'n'),
+      V('{今年|ことし}', 'this year', 'n'),
+      V('{来年|らいねん}', 'next year', 'n'),
+      V('{誕生日|たんじょうび}', 'birthday', 'n'),
+      V('{予定|よてい}', 'plan, schedule', 'n'),
+      V('いつ', 'when', 'pron'),
+      P('tanjoubi', '{誕生日|たんじょうび} は いつ です か 。', 'When is your birthday?'),
+      G('tsumori', 'つもり です', 'intend to do',
+        [
+          'The dictionary form of a verb plus つもり です says what you intend to do. It is firmer than たい (“want to”) and less fixed than a plain statement.',
+          'For “do not intend to”, use the ない form: {行|い}かない つもり です.'
+        ],
+        [
+          { jp: '{来年|らいねん} {日本|にほん} に {行|い}く つもり です 。', en: 'I intend to go to Japan next year.' },
+          { jp: '{週末|しゅうまつ} は {家|いえ} で {休|やす}む つもり です 。', en: 'I plan to rest at home this weekend.' },
+          { jp: '{来週|らいしゅう} {新|あたら}しい {靴|くつ} を {買|か}う つもり です 。', en: 'I intend to buy new shoes next week.' }
+        ])
     ])
   ]);
 
