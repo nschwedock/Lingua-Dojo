@@ -40,12 +40,34 @@
     rootEl.appendChild(S.stage);
     rootEl.appendChild(S.foot);
     document.addEventListener('keydown', onKey, true);
+    /* phones: shrink the screen to the area above the on-screen keyboard, so
+       the answer field and the Check button stay visible while typing */
+    var vv = root.visualViewport;
+    if (vv) {
+      S.fit = function () {
+        if (!S) return;
+        var covered = root.innerHeight - vv.height > 120;
+        rootEl.style.height = covered ? vv.height + 'px' : '';
+        rootEl.style.top = covered ? vv.offsetTop + 'px' : '';
+        rootEl.style.bottom = covered ? 'auto' : '';
+        rootEl.classList.toggle('keyboard-up', covered);
+        if (covered) { var f = rootEl.querySelector('.answer-input'); if (f && f.scrollIntoView) f.scrollIntoView({ block: 'center' }); }
+      };
+      vv.addEventListener('resize', S.fit);
+      vv.addEventListener('scroll', S.fit);
+    }
     render();
   };
 
   Study.close = function (silent) {
     if (!S) return;
     document.removeEventListener('keydown', onKey, true);
+    if (S.fit && root.visualViewport) {
+      root.visualViewport.removeEventListener('resize', S.fit);
+      root.visualViewport.removeEventListener('scroll', S.fit);
+      S.el.style.height = S.el.style.top = S.el.style.bottom = '';
+      S.el.classList.remove('keyboard-up');
+    }
     LD.audio.stop();
     document.body.classList.remove('studying');
     S.el.hidden = true;
@@ -219,7 +241,7 @@
     var kanaMode = ex.input === 'kana';
     var input = h('input.answer-input', {
       type: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
-      lang: kanaMode ? 'ja' : 'en', 'aria-label': ex.instruction, placeholder: kanaMode ? 'かな' : 'romaji'
+      lang: kanaMode ? 'ja' : 'en', 'aria-label': ex.instruction, enterkeyhint: 'done', inputmode: 'text', placeholder: kanaMode ? 'かな' : 'romaji'
     });
     var composing = false;
     input.addEventListener('compositionstart', function () { composing = true; });

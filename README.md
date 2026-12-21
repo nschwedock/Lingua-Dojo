@@ -31,6 +31,24 @@ Keep using the same way of opening it: browsers store progress separately for
 `localhost` and for a file opened directly. **Settings → Save backup file**
 moves your progress between the two, or to another computer.
 
+## On an iPhone or iPad
+
+Lingua Dojo is a web app that installs to the Home Screen, where it opens full
+screen with its own icon and works without a connection. It needs to be opened
+once from a web address (`https://…`), for example this repository published
+with GitHub Pages.
+
+1. Open the address in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Open Lingua Dojo from the Home Screen from then on.
+
+Typed answers use the ordinary English keyboard: romaji turns into kana as you
+type. Audio uses the Japanese voice built into iOS.
+
+Progress is stored on the device, separately from any computer. To carry it
+across, use **Settings → Copy backup** on one device and **Restore from pasted
+text** on the other. On Android, Chrome offers **Install app** in the same way.
+
 ## What is in the Japanese course
 
 | | |
@@ -107,6 +125,7 @@ js/lang/ja/           the Japanese course
   strokes.js          stroke-order drawings (generated, see NOTICE.md)
 js/ui/                screens
 js/platform.js        the few things that depend on where the app runs
+sw.js                 keeps a copy on the device so it opens offline
 tools/serve.js        the local web server behind `npm start`
 tests/                unit tests and a browser walkthrough
 ```
@@ -118,6 +137,7 @@ npm test            45 unit tests: scheduler, kana conversion, sessions,
                     storage, and the integrity of every item and exercise
 npm run test:e2e    plays through lessons and reviews in a real browser
                     (needs Playwright; see tests/e2e/flow.js)
+npm run test:phone  the same by touch on an emulated iPhone, then offline
 ```
 
 The readings, word classes and stroke counts were written by hand and then

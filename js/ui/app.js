@@ -143,6 +143,17 @@
     } catch (e) { manual(); }
   };
 
+  /* Keep a copy of the app on the device so it opens without a connection.
+     Only where that is possible: a real web address, outside a host frame. */
+  function registerOffline() {
+    try {
+      var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (!('serviceWorker' in navigator) || root.claude || root.top !== root) return;
+      if (location.protocol !== 'https:' && !(location.protocol === 'http:' && local)) return;
+      navigator.serviceWorker.register('sw.js').catch(function () { /* offline use is a bonus */ });
+    } catch (e) { /* ignore */ }
+  }
+
   /* ---- start-up ---- */
   App.boot = function () {
     LD.store.init();
@@ -182,6 +193,7 @@
     });
 
     if (LD.platform && LD.platform.start) LD.platform.start();
+    registerOffline();
     document.documentElement.classList.add('ready');
   };
 
