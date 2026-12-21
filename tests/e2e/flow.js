@@ -53,7 +53,7 @@ const screen = (page) => page.evaluate(() => {
   if (step.t === 'teach') return { kind: 'teach', id: step.id };
   const ex = ses.exercise();
   const out = { kind: ex.ui, ex: ex.kind, id: ex.itemId };
-  if (ex.ui === 'choice') out.right = ex.options.findIndex((o) => o.correct);
+  if (ex.ui === 'choice') { out.right = ex.options.findIndex((o) => o.correct); out.count = ex.options.length; }
   if (ex.ui === 'type') out.answer = ex.acceptLatin ? ex.acceptLatin[0] : LD.kana.toRomaji(ex.accept[0]);
   if (ex.ui === 'build') out.solution = ex.solution;
   return out;
@@ -73,7 +73,8 @@ async function play(page, { mistakes = 0, shots = {} } = {}) {
     if (s.kind === 'choice') {
       const wrong = wrongLeft > 0;
       if (wrong) wrongLeft--;
-      await page.keyboard.press(String(((wrong ? s.right + 1 : s.right) % 4) + 1));
+      /* a lesson's first questions may offer three choices rather than four */
+      await page.keyboard.press(String(((wrong ? s.right + 1 : s.right) % s.count) + 1));
       await page.waitForSelector('.study-foot.is-right, .study-foot.is-wrong');
       const fb = await page.evaluate(() => document.querySelector('.study-foot').classList.contains('is-right'));
       check(fb === !wrong, `choice ${s.ex} for ${s.id}: expected ${wrong ? 'wrong' : 'right'}`);
