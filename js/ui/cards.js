@@ -12,8 +12,90 @@
 
   /* The practice-paper square that frames a single character. */
   UI.genko = function (glyph, size) {
-    return h('div.genko' + (size ? '.genko-' + size : ''), { lang: 'ja' }, h('span', glyph));
+    var wide = Array.from(String(glyph)).length > 1;
+    return h('div.genko' + (size ? '.genko-' + size : '') + (wide ? '.genko-wide' : ''), { lang: 'ja' }, h('span', glyph));
   };
+
+  /* ---- stroke order ----------------------------------------------------- */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(name, attrs) {
+    var el = document.createElementNS(SVGNS, name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  /* An animated drawing of one or more characters, stroke by stroke.
+     Click (or press Enter) to watch it again. */
+  UI.strokeOrder = function (text) {
+    var data = LD.course.pack().strokes;
+    var chars = Array.from(text).filter(function (ch) { return data && data[ch]; });
+    if (!chars.length) return null;
+    var reduce = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wrap = h('button.stroke-anim', { type: 'button', 'aria-label': 'Stroke order for ' + text + '. Press to replay.', title: 'Replay' });
+    var drawn = [];
+    chars.forEach(function (ch) {
+      var svg = svgEl('svg', { viewBox: '0 0 109 109', 'aria-hidden': 'true' });
+      svg.appendChild(svgEl('path', { d: 'M54.5 6v97M6 54.5h97', class: 'stroke-guide' }));
+      data[ch].forEach(function (d) { svg.appendChild(svgEl('path', { d: d, class: 'stroke-ghost' })); });
+      data[ch].forEach(function (d, i) {
+        var path = svgEl('path', { d: d, class: 'stroke-ink' });
+        svg.appendChild(path);
+        var m = /^M\s*(-?[\d.]+)[\s,]+(-?[\d.]+)/.exec(d);
+        var num = null;
+        if (m) {
+          num = svgEl('text', { x: String(Math.max(5, +m[1] - 5)), y: String(Math.max(9, +m[2] - 3)), class: 'stroke-num' });
+          num.textContent = String(i + 1);
+          svg.appendChild(num);
+        }
+        drawn.push({ path: path, num: num });
+      });
+      wrap.appendChild(svg);
+    });
+    var running = [];
+    function play() {
+      running.forEach(function (a) { try { a.cancel(); } catch (e) { /* ignore */ } });
+      running = [];
+      if (reduce || !drawn[0].path.animate) return; /* all strokes stay visible, numbered */
+      var t = 250;
+      drawn.forEach(function (s) {
+        var len = 0;
+        try { len = s.path.getTotalLength(); } catch (e) { len = 100; }
+        var dur = Math.max(260, Math.min(900, len * 9));
+        s.path.style.strokeDasharray = len + ' ' + len;
+        running.push(s.path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: dur, delay: t, fill: 'both', easing: 'ease-in-out' }));
+        if (s.num) running.push(s.num.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: t, fill: 'both' }));
+        t += dur + 180;
+      });
+    }
+    wrap.addEventListener('click', function (e) { e.stopPropagation(); play(); });
+    wrap._play = play;
+    return wrap;
+  };
+
+  /* A practice cell with a "Stroke order" switch beneath it. */
+  function glyphWithStrokes(item) {
+    var cell = UI.genko(item.jp, 'xl');
+    var anim = null;
+    var holder = h('div.glyph-holder', cell);
+    if (!LD.course.pack().strokes) return holder;
+    var btn = h('button.link', { type: 'button', 'aria-pressed': 'false', onclick: function () {
+      var showing = btn.getAttribute('aria-pressed') === 'true';
+      if (showing) {
+        holder.replaceChild(cell, anim);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = 'Show stroke order';
+      } else {
+        anim = anim || UI.strokeOrder(item.jp);
+        if (!anim) return;
+        holder.replaceChild(anim, cell);
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = 'Hide stroke order';
+        anim._play();
+      }
+    } }, 'Show stroke order');
+    holder.appendChild(btn);
+    return holder;
+  }
 
   function sayRow(html, text, cls) {
     return h('div.say-row', h('div.' + (cls || 'jp'), { lang: 'ja', html: html }), UI.speakButton(text, lang()));
@@ -47,7 +129,7 @@
   var BUILDERS = {
     kana: function (item) {
       return [
-        h('div.detail-hero', UI.genko(item.jp, 'xl'), h('div.hero-side',
+        h('div.detail-hero', glyphWithStrokes(item), h('div.hero-side',
           h('div.romaji-xl', item.romaji),
           UI.speakButton(item.jp, lang(), 'Hear ' + item.romaji))),
         item.word ? h('div.example-word',
@@ -71,7 +153,7 @@
     },
     kanji: function (item) {
       return [
-        h('div.detail-hero', UI.genko(item.jp, 'xl'), h('div.hero-side',
+        h('div.detail-hero', glyphWithStrokes(item), h('div.hero-side',
           h('div.meaning', item.en),
           readings('On', item.on),
           readings('Kun', item.kun),

@@ -15,7 +15,7 @@
     ['kana', 'Kana', 'kana'],
     ['library', 'Library', 'library'],
     ['progress', 'Progress', 'progress'],
-    ['preferences', 'Preferences', 'prefs']
+    ['preferences', 'Settings', 'prefs']
   ];
   var current = 'today';
   var viewEl = null;

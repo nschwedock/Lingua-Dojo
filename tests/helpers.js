@@ -4,7 +4,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const CORE = ['util', 'kana', 'srs', 'store', 'course', 'session'].map((f) => `js/core/${f}.js`);
-const JA = ['kana', 'conjugate', 'course', 'kanji', 'index'].map((f) => `js/lang/ja/${f}.js`);
+const JA = ['kana', 'conjugate', 'course', 'kanji', 'strokes', 'index'].map((f) => `js/lang/ja/${f}.js`);
 
 function load() {
   delete globalThis.LD;

@@ -87,6 +87,13 @@
       }
     }
 
+    if (LD.platform && LD.platform.installable && LD.platform.installable()) {
+      page.appendChild(h('section.panel.panel-lesson',
+        h('div.panel-main', h('h2', 'Desktop app'),
+          h('p.muted', 'Install Lingua Dojo on this computer to open it from your desktop in its own window.')),
+        UI.button('Install as a desktop app', { kind: 'secondary', icon: 'desktop' }, function () { LD.platform.requestInstall(); })));
+    }
+
     /* stamp card: the last seven days */
     var card = h('section.panel.stamp-card');
     var days = [];
@@ -392,7 +399,7 @@
   Views.preferences = function () {
     var s = LD.store.settings();
     var page = h('div.page.page-prefs');
-    page.appendChild(pageHead('Preferences'));
+    page.appendChild(pageHead('Settings'));
     var set = function (key) { return function (v) { LD.store.setSetting(key, v); LD.app.applySettings(); }; };
     var setAndRefresh = function (key) { return function (v) { LD.store.setSetting(key, v); LD.app.applySettings(); LD.app.refresh(); }; };
 
@@ -447,7 +454,7 @@
         UI.button('Restore from pasted text', { kind: 'quiet' }, pasteImport),
         fileInput),
       h('div.row.danger-row', UI.button('Erase all progress', { kind: 'danger' }, function () {
-        UI.confirm('Erase all progress?', 'Every lesson, review and streak will be deleted from this computer. This cannot be undone. Your preferences are kept.', 'Erase everything', function () {
+        UI.confirm('Erase all progress?', 'Every lesson, review and streak will be deleted from this computer. This cannot be undone. Your settings are kept.', 'Erase everything', function () {
           LD.store.reset();
           UI.toast('Progress erased');
           LD.app.refresh();

@@ -19,6 +19,7 @@
     items: JA.kana.items.concat(JA.course.items, JA.kanji.items),
     units: units,
     kanaCharts: { hiragana: JA.kana.hiragana.rows, katakana: JA.kana.katakana.rows },
-    forms: JA.forms
+    forms: JA.forms,
+    strokes: JA.strokes || null
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lingua Dojo">
   <rect width="512" height="512" rx="96" fill="#bf3a2b"/>
-  <rect x="44" y="44" width="424" height="424" rx="62" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="10"/>
-  <g fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M150 150c30 22 46 44 56 70"/>
-    <path d="M132 262c34-4 62-12 84-24"/>
-    <path d="M196 250v112c40 34 112 40 190 30"/>
-    <path d="M292 122c-6 20-14 36-24 50"/>
-    <path d="M236 176h156"/>
-    <path d="M262 222h104v118H262z"/>
-    <path d="M262 262h104M262 300h104"/>
-  </g>
+  <rect x="40" y="40" width="432" height="432" rx="64" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="8"/>
+  <text x="256" y="262" text-anchor="middle" dominant-baseline="central" font-size="300" font-weight="600" fill="#fff"
+        font-family="'Klee One','YuKyokasho','Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif">道</text>
 </svg>

@@ -232,3 +232,15 @@ test('the polite forms used in example sentences match the conjugator', () => {
   }
   assert.ok(checked >= 30, 'checked ' + checked);
 });
+
+test('every kana and kanji has stroke-order data, and stroke counts agree', () => {
+  const strokes = LD.ja.strokes;
+  for (const item of pack.items) {
+    if (item.type !== 'kana' && item.type !== 'kanji') continue;
+    for (const ch of item.jp) {
+      assert.ok(Array.isArray(strokes[ch]) && strokes[ch].length >= 1, 'no strokes for ' + ch);
+      for (const d of strokes[ch]) assert.match(d, /^M[\d.,\-\sA-Za-z]+$/, 'odd path for ' + ch);
+    }
+    if (item.type === 'kanji') assert.equal(strokes[item.jp].length, item.strokes, item.jp + ' stroke count');
+  }
+});
