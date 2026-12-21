@@ -54,7 +54,7 @@
       var o = {
         lang: this.lang, rand: this.rand, mates: this.mates || [],
         audio: !!this.opts.audio, typing: this.opts.typing, listening: this.opts.listening,
-        avoid: this.lastKind[step.id]
+        avoid: this.lastKind[step.id], fewer: this.mode === 'lesson', upcoming: this.lesson ? this.lesson.items : null
       };
       if (step.stage) o.stage = step.stage;
       if (step.kind) o.kind = step.kind;
@@ -88,7 +88,10 @@
   /* Skip a teaching step, or move on after reading it. */
   Base.prototype.advance = function () {
     var step = this.queue.shift();
-    if (step && step.t === 'teach') this.passed += 1;
+    if (step && step.t === 'teach') {
+      this.passed += 1;
+      if (this.mates && this.mates.indexOf(step.id) === -1) this.mates.push(step.id);
+    }
     this.finishIfEmpty();
   };
 
@@ -99,7 +102,7 @@
     var pack = Course.pack(this.lang);
     var lesson = pack.lessonIndex[lessonId];
     this.lesson = lesson;
-    this.mates = lesson.items.slice();
+    this.mates = []; /* grows as items are taught, so quizzes only use what has been shown */
     this.repeat = Course.lessonDone(lessonId, this.lang);
     var self = this;
     var ids = lesson.items.slice();

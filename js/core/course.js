@@ -231,28 +231,41 @@
       if (item.type === 'kana' && (o.script !== item.script || o.romaji === item.romaji)) return false;
       return true;
     });
-    function tier(o) {
+    var upcoming = {};
+    (opts.upcoming || []).forEach(function (id) { upcoming[id] = true; });
+    function known(o) { return !!(mates[o.id] || cards[o.id]); }
+    function affinity(o) {
       var t = 0;
-      if (mates[o.id]) t += 4;
-      if (cards[o.id]) t += 2;
+      if (mates[o.id]) t += 2;
+      if (upcoming[o.id]) t += 6; /* about to be taught in this same lesson */
       if (item.type === 'vocab' && o.pos === item.pos) t += 3;
       if (item.type === 'kana' && o.group === item.group) t += 1;
       return t;
     }
-    var ranked = U.shuffle(same, rand)
-      .map(function (o) { return { o: o, t: tier(o) }; })
-      .sort(function (a, b) { return b.t - a.t; })
-      .map(function (x) { return x.o; });
-    /* draw from a pool a little larger than needed so the wrong answers vary between rounds */
-    var cut = Math.max(n * 3, 8);
-    var list = U.shuffle(ranked.slice(0, cut), rand).concat(ranked.slice(cut));
-    var out = [];
-    for (var i = 0; i < list.length && out.length < n; i++) {
-      var k = keyOf(list[i]);
-      if (k == null || seenKeys[k]) continue;
-      seenKeys[k] = true;
-      out.push(list[i]);
+    function ranked(list) {
+      return U.shuffle(list, rand)
+        .map(function (o) { return { o: o, t: affinity(o) }; })
+        .sort(function (a, b) { return b.t - a.t; })
+        .map(function (x) { return x.o; });
     }
+    /* things the learner has met come first; within them, the most similar */
+    var met = ranked(same.filter(known));
+    var unmet = ranked(same.filter(function (o) { return !known(o); }));
+    /* draw from a pool a little larger than needed so the wrong answers vary between rounds */
+    var cut = Math.max(n * 2, 6);
+    var list = U.shuffle(met.slice(0, cut), rand).concat(met.slice(cut));
+    var out = [];
+    function take(from, limit) {
+      for (var i = 0; i < from.length && out.length < limit; i++) {
+        var k = keyOf(from[i]);
+        if (k == null || seenKeys[k]) continue;
+        seenKeys[k] = true;
+        out.push(from[i]);
+      }
+    }
+    take(list, n);
+    /* in a lesson, two fair wrong answers beat three where one is untaught */
+    if (out.length < n && !(opts.fewer && out.length >= 2)) take(unmet, n);
     return out;
   }
 
